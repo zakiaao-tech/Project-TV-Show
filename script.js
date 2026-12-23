@@ -118,10 +118,19 @@ function setup() {
         document.getElementById("show-list-selector"),
       );
 
+      const showsView = document.getElementById("shows-view");
+      const episodesView = document.getElementById("episodes-view");
+
+      episodesView.style.display = "none";
+
       document
         .getElementById("show-list-selector")
         .addEventListener("change", function () {
           showSelector.value = this.value;
+
+          showsView.style.display = "none";
+          episodesView.style.display = "block";
+
           showSelector.dispatchEvent(new Event("change"));
         });
 
